@@ -3,192 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>바이브코딩 결과물 | 홍길동</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>연간 달력</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#F5F7FA; --surface:#FFFFFF; --ink:#14202B; --muted:#5B6B7A; --line:#DDE3EA;
-  --accent:#2447D6; --accent-ink:#FFFFFF; --accent-soft:#E8EDFC; --code:#0F1A26; --code-ink:#D6E2F0;
-  --r-lg:20px; --r-md:12px; --r-sm:8px;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0E141B; --surface:#161E27; --ink:#E8EDF2; --muted:#93A1AF; --line:#27323D;
-        --accent:#7C9BFF; --accent-ink:#0E141B; --accent-soft:#1D2845; --code:#0A1017;}
-}
+:root{--bg:#F5F6F8;--surface:#fff;--ink:#16202F;--muted:#5A6577;--line:#E2E6EC;--accent:#2B50E6;--accent-ink:#fff;--accent-soft:#E9EEFE;--sun:#D9433B;--sat:#2B50E6}
+@media (prefers-color-scheme:dark){:root{--bg:#10151D;--surface:#171E29;--ink:#EDF0F5;--muted:#9AA5B8;--line:#263042;--accent:#6C8BFF;--accent-ink:#0E1420;--accent-soft:#1E2943;--sun:#FF7A72;--sat:#7F9BFF}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)}
-.wrap{max-width:1000px;margin:0 auto;padding:32px 24px 72px}
-
-/* Top bar with 1/2/3 navigation */
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:48px}
-.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);padding:8px 12px;margin-left:-12px;border-radius:var(--r-sm);transition:background-color .1s,color .1s}
-.back:hover{background:var(--accent-soft);color:var(--accent)}
-.pager{display:flex;gap:8px}
-.pager a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:600;border:1px solid var(--line);
-  background:var(--surface);transition:background-color .1s,transform .08s,border-color .1s}
-.pager a:hover{border-color:var(--accent)}
-.pager a:active{transform:scale(.93)}
-.pager a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-
-h1{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
-.intro{margin-top:12px;color:var(--muted);max-width:38em}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 18px}
-.stat b{font-size:22px;font-weight:700;display:block;line-height:1.3}
-.stat span{font-size:13px;color:var(--muted)}
-
-h2{font-size:20px;font-weight:700;margin:56px 0 16px;letter-spacing:-.01em}
-
-/* Filter */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.filters button{font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
-  transition:background-color .1s,color .1s,transform .08s}
-.filters button:active{transform:scale(.95)}
-.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-
-/* Result cards */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
-.card[hidden]{display:none}
-.preview{aspect-ratio:16/9;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:500;
-  border-bottom:1px solid var(--line)}
-/* 실제 결과물이 생기면 .preview 안에 <iframe src="결과물.html"> 또는 <img>를 넣으세요 */
-.preview iframe,.preview img{width:100%;height:100%;border:0;object-fit:cover}
-.body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
-.body h3{font-size:18px;font-weight:600;line-height:1.4}
-.body p{font-size:14px;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
-.tags li{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
-.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
-.btn{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
-  transition:background-color .1s,transform .08s,border-color .1s}
-.btn:hover{border-color:var(--accent)}
-.btn:active{transform:scale(.96)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.prompt{display:none;background:var(--code);color:var(--code-ink);font-size:13px;line-height:1.7;padding:14px 16px;border-radius:var(--r-md);white-space:pre-wrap}
-.card.open .prompt{display:block}
-
-/* Process */
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
-.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:700;margin-bottom:10px}
-.steps b{display:block;font-weight:600}
-.steps span{font-size:14px;color:var(--muted)}
-
-@media (max-width:760px){
-  .wrap{padding:20px 20px 56px}
-  .grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-}
-@media (max-width:420px){.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+body{font-family:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:24px}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar h1{font-size:1.5rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:5.2ch;text-align:center}
+button{font:inherit;font-weight:600;height:40px;min-width:40px;padding:0 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer;transition:transform .08s,background .1s,border-color .1s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:active{transform:scale(.94);background:var(--accent-soft)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.spacer{flex:1}
+.legend{display:flex;gap:14px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 14px 12px}
+.month.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.month h2{font-size:1.05rem;margin-bottom:10px;letter-spacing:-.01em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:.86rem;font-variant-numeric:tabular-nums}
+.dow{color:var(--muted);font-size:.74rem;padding-bottom:4px;font-weight:500}
+.d{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;cursor:pointer;user-select:none;transition:background .06s,transform .06s;position:relative}
+.d:hover{background:var(--accent-soft)}
+.d:active{transform:scale(.88)}
+.d.sun,.dow.sun,.d.hol{color:var(--sun)}
+.d.sat,.dow.sat{color:var(--sat)}
+.d.hol::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--sun)}
+.d.mark{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent);font-weight:600}
+.d.today{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.d.e{cursor:default;pointer-events:none}
+.tip{margin-top:18px;color:var(--muted);font-size:.86rem}
+kbd{font:inherit;font-size:.8rem;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface)}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.legend{width:100%}.month{padding:12px 10px 8px}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.d{font-size:.95rem}}
+@media print{header button,.tip{display:none}body{background:#fff}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.month{break-inside:avoid}}
 </style>
 </head>
 <body>
+<header>
+  <div class="bar">
+    <button id="prev" aria-label="이전 해">←</button>
+    <h1 id="year"></h1>
+    <button id="next" aria-label="다음 해">→</button>
+    <button id="today">오늘</button>
+    <span class="spacer"></span>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>오늘</span>
+      <span><i style="background:var(--sun)"></i>공휴일(양력 고정)</span>
+      <span><i style="border:2px solid var(--accent)"></i>내가 표시한 날</span>
+    </div>
+  </div>
+</header>
 <div class="wrap">
-
-  <header class="top">
-    <a class="back" href="index.html">← 메인으로</a>
-    <nav class="pager" aria-label="프로젝트 이동">
-      <a href="1.html" aria-label="1 기획 문서">1</a>
-      <a href="2.html" aria-current="page" aria-label="2 바이브코딩 결과물">2</a>
-      <a href="3.html" aria-label="3 최종 프로젝트">3</a>
-    </nav>
-  </header>
-
-  <h1>바이브코딩 결과물</h1>
-  <p class="intro">기획 문서를 AI 코딩 도구에 전달해 만든 프로토타입 모음입니다. 사용한 프롬프트와 걸린 시간도 함께 정리했습니다.</p>
-
-  <div class="stats">
-    <div class="stat"><b>3개</b><span>완성한 결과물</span></div>
-    <div class="stat"><b>평균 2시간</b><span>아이디어에서 동작까지</span></div>
-    <div class="stat"><b>Claude</b><span>주 사용 도구</span></div>
-  </div>
-
-  <h2>결과물</h2>
-  <div class="filters" role="group" aria-label="분류 필터">
-    <button type="button" aria-pressed="true" data-f="all">전체</button>
-    <button type="button" aria-pressed="false" data-f="tool">업무 도구</button>
-    <button type="button" aria-pressed="false" data-f="web">웹페이지</button>
-  </div>
-
-  <div class="grid" id="grid">
-    <article class="card" data-c="tool">
-      <div class="preview">미리보기 영역</div>
-      <div class="body">
-        <h3>회의록 자동 요약기</h3>
-        <p>회의 내용을 붙여 넣으면 결정 사항과 담당자별 할 일로 정리해 줍니다.</p>
-        <ul class="tags"><li>업무 도구</li><li>HTML/JS</li></ul>
-        <div class="prompt">"회의 텍스트를 입력하면 결정 사항, 할 일, 담당자, 기한으로 나눠 보여주는 단일 HTML 도구를 만들어줘. 결과는 복사 버튼으로 가져갈 수 있게 해줘."</div>
-        <div class="actions">
-          <a class="btn primary" href="#" target="_blank" rel="noopener">결과물 열기</a>
-          <button class="btn" type="button" data-toggle aria-expanded="false">프롬프트 보기</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-c="tool">
-      <div class="preview">미리보기 영역</div>
-      <div class="body">
-        <h3>일정 비교 계산기</h3>
-        <p>작업별 소요 시간을 입력하면 마감일까지 가능한 범위를 바로 계산합니다.</p>
-        <ul class="tags"><li>업무 도구</li><li>HTML/JS</li></ul>
-        <div class="prompt">"작업 목록과 예상 시간을 입력하면 하루 가용 시간 기준으로 완료일을 계산하는 도구를 만들어줘. 모바일에서도 쓰기 편하게 해줘."</div>
-        <div class="actions">
-          <a class="btn primary" href="#" target="_blank" rel="noopener">결과물 열기</a>
-          <button class="btn" type="button" data-toggle aria-expanded="false">프롬프트 보기</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-c="web">
-      <div class="preview">미리보기 영역</div>
-      <div class="body">
-        <h3>서비스 소개 랜딩페이지</h3>
-        <p>기획서의 핵심 메시지를 한 장짜리 반응형 페이지로 옮긴 결과물입니다.</p>
-        <ul class="tags"><li>웹페이지</li><li>반응형</li></ul>
-        <div class="prompt">"첨부한 기획서의 서비스 소개를 바탕으로 깔끔한 업무용 랜딩페이지를 만들어줘. 신청 버튼은 화면 상단에 고정해줘."</div>
-        <div class="actions">
-          <a class="btn primary" href="#" target="_blank" rel="noopener">결과물 열기</a>
-          <button class="btn" type="button" data-toggle aria-expanded="false">프롬프트 보기</button>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <h2>작업 방식</h2>
-  <ol class="steps">
-    <li><b>문제 정리</b><span>무엇을 해결할지 한 문장으로 정합니다.</span></li>
-    <li><b>프롬프트 작성</b><span>기획 문서를 근거로 요구사항을 전달합니다.</span></li>
-    <li><b>실행·확인</b><span>직접 써 보며 어색한 부분을 찾습니다.</span></li>
-    <li><b>수정 반복</b><span>짧은 수정 요청으로 완성도를 높입니다.</span></li>
-  </ol>
+  <div class="grid" id="grid"></div>
+  <p class="tip">날짜를 누르면 표시/해제됩니다(이 브라우저에 저장). <kbd>←</kbd> <kbd>→</kbd> 연도 이동, <kbd>T</kbd> 오늘. 설날·추석·부처님오신날 등 음력 공휴일과 대체공휴일은 포함하지 않았습니다.</p>
 </div>
-
 <script>
-// 필터
-const cards=[...document.querySelectorAll('#grid .card')];
-document.querySelectorAll('.filters button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    cards.forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.c===b.dataset.f));
-  });
+var HOL = {"1-1":"신정","3-1":"삼일절","5-5":"어린이날","6-6":"현충일","8-15":"광복절","10-3":"개천절","10-9":"한글날","12-25":"성탄절"};
+var DOW = ["일","월","화","수","목","금","토"];
+var now = new Date(), year = now.getFullYear();
+var grid = document.getElementById("grid"), marks = {};
+
+function load(){ try{ marks = JSON.parse(localStorage.getItem("cal-" + year) || "{}"); }catch(e){ marks = {}; } }
+function save(){ try{ localStorage.setItem("cal-" + year, JSON.stringify(marks)); }catch(e){} }
+
+function render(){
+  load();
+  document.getElementById("year").textContent = year;
+  document.title = year + "년 연간 달력";
+  var html = "";
+  for (var m = 0; m < 12; m++){
+    var first = new Date(year, m, 1).getDay(), len = new Date(year, m + 1, 0).getDate();
+    var isNow = year === now.getFullYear() && m === now.getMonth();
+    html += '<section class="month' + (isNow ? ' now' : '') + '"><h2>' + (m + 1) + '월</h2><div class="days">';
+    DOW.forEach(function(w, i){ html += '<div class="dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>'; });
+    for (var i = 0; i < first; i++) html += '<div class="d e"></div>';
+    for (var d = 1; d <= len; d++){
+      var wd = (first + d - 1) % 7, key = (m + 1) + "-" + d, c = "d";
+      if (wd === 0) c += " sun"; else if (wd === 6) c += " sat";
+      if (HOL[key]) c += " hol";
+      if (marks[key]) c += " mark";
+      if (isNow && d === now.getDate()) c += " today";
+      html += '<div class="' + c + '" data-k="' + key + '"' + (HOL[key] ? ' title="' + HOL[key] + '"' : '') + '>' + d + '</div>';
+    }
+    html += '</div></section>';
+  }
+  grid.innerHTML = html;
+}
+
+grid.addEventListener("click", function(e){
+  var el = e.target.closest(".d[data-k]"); if (!el) return;
+  var k = el.dataset.k;
+  if (marks[k]) delete marks[k]; else marks[k] = 1;
+  el.classList.toggle("mark");
+  save();
 });
-// 프롬프트 펼치기
-document.querySelectorAll('[data-toggle]').forEach(b=>{
-  b.addEventListener('click',()=>{
-    const card=b.closest('.card');
-    const open=card.classList.toggle('open');
-    b.setAttribute('aria-expanded',open);
-    b.textContent=open?'프롬프트 닫기':'프롬프트 보기';
-  });
+function go(y){ year = y; render(); }
+document.getElementById("prev").onclick = function(){ go(year - 1); };
+document.getElementById("next").onclick = function(){ go(year + 1); };
+document.getElementById("today").onclick = function(){ go(now.getFullYear()); };
+document.addEventListener("keydown", function(e){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowLeft") go(year - 1);
+  else if (e.key === "ArrowRight") go(year + 1);
+  else if (e.key.toLowerCase() === "t") go(now.getFullYear());
 });
+render();
 </script>
 </body>
 </html>
